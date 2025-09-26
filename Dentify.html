@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dentify – Prothèses dentaires & communauté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET (basique) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background: #fff;
+      color: #222;
+      transition: background-color 0.4s, color 0.4s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark {
+      background: #121212;
+      color: #eee;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Conteneur principal */
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* Header / Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: background-color 0.4s;
+    }
+    body.dark header {
+      background: #1e1e1e;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+    }
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #0071e3;
+      user-select: none;
+      letter-spacing: 1px;
+    }
+    body.dark .logo {
+      color: #64a4ff;
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 500;
+      padding: 8px 5px;
+      transition: color 0.3s, border-bottom 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+    nav ul li.active {
+      color: #0071e3;
+      border-bottom: 3px solid #0071e3;
+    }
+    body.dark nav ul li {
+      color: #ccc;
+    }
+    body.dark nav ul li.active {
+      color: #64a4ff;
+      border-bottom-color: #64a4ff;
+    }
+    #theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #0071e3;
+      transition: color 0.3s;
+      user-select: none;
+    }
+    body.dark #theme-toggle {
+      color: #64a4ff;
+    }
+
+    /* Section (onglets) */
+    .tab-content {
+      display: none;
+      margin-top: 40px;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Styles communs (titres, textes) */
+    h1, h2, h3 {
+      margin-bottom: 20px;
+      color: #0071e3;
+    }
+    body.dark h1, body.dark h2, body.dark h3 {
+      color: #64a4ff;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #555;
+    }
+    body.dark p {
+      color: #ccc;
+    }
+
+    /* Page Accueil */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* Page Produits */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .product-card {
+      background: #f8f8f8;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    body.dark .product-card {
+      background: #1e1e1e;
+      box-shadow: 0 6px 18px rgba(255,255,255,0.1);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .product-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-info h3 {
+      margin-bottom: 12px;
+    }
+    .product-info p {
+      flex: 1;
+    }
+    .btn-buy {
+      background-color: #0071e3;
+      border: none;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: background-color 0.3s;
+      align-self: flex-start;
+      cursor: pointer;
+    }
+    .btn-buy:hover {
+      background-color: #005bb5;
+    }
+
+    /* Page Réseau / Posts */
+    .feed {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .post {
+      background: #f8f8f8;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: background-color 0.3s;
+    }
+    body.dark .post {
+      background: #1e1e1e;
+      box-shadow: 0 6px 18px rgba(255,255,255,0.1);
+    }
+    .post p {
+      margin-bottom: 12px;
+      color: #222;
+    }
+    body.dark .post p {
+      color: #ddd;
+    }
+    .post img {
+      margin-top: 12px;
+      border-radius: 12px;
+    }
+    .post-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 15px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+    body.dark .post-actions {
+      color: #aaa;
+    }
+    .post-actions span {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .post-actions span:hover {
+      color: #0071e3;
+    }
+    .comment-form {
+      margin-top: 12px;
+    }
+    .comment-form input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.3s, background-color 0.3s;
+    }
+    .comment-form input:focus {
+      outline: none;
+      border-color: #0071e3;
+      background: #e9f0ff;
+    }
+    body.dark .comment-form input {
+      background: #1e1e1e;
+      border-color: #444;
+      color: #ddd;
+    }
+    body.dark .comment-form input:focus {
+      background: #26334c;
+      border-color: #64a4ff;
+    }
+    .comments {
+      margin-top: 12px;
+    }
+    .comments p {
+      background: #e9f0ff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      color: #222;
+      font-size: 0.9rem;
+    }
+    body.dark .comments p {
+      background: #26334c;
+      color: #ddd;
+    }
+
+    /* Page À propos */
+    .about-section {
+      padding: 20px;
+    }
+    .about-section .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 30px;
+      align-items: center;
+    }
+    .timeline {
+      margin-top: 30px;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #0071e3;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-left: 50px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0071e3;
+    }
+    .timeline-item h4 {
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .timeline-item p {
+      margin: 0;
+    }
+
+    /* FAQ */
+    .faq {
+      margin-top: 30px;
+    }
+    .faq-item {
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    body.dark .faq-item {
+      border-color: #444;
+    }
+    .faq-question {
+      padding: 14px 18px;
+      background: #f1f1f1;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    body.dark .faq-question {
+      background: #1e1e1e;
+    }
+    .faq-question:hover {
+      background: #e0e0e0;
+    }
+    body.dark .faq-question:hover {
+      background: #2a2a2a;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 18px;
+      transition: max-height 0.4s ease, padding 0.4s;
+      background: #fff;
+    }
+    body.dark .faq-answer {
+      background: #121212;
+    }
+    .faq-answer.open {
+      padding: 14px 18px;
+      max-height: 500px; /* assez grand */
+    }
+
+    /* Footer */
+    footer {
+      background: #f8f8f8;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    body.dark footer {
+      background: #1e1e1e;
+      color: #aaa;
+    }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      border: none;
+      border-radius: 50%;
+      background: #0071e3;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,113,227,0.5);
+      transition: background 0.3s;
+      z-index: 10000;
+    }
+    #back-to-top:hover {
+      background: #005bb5;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .nav-wrapper {
+        padding: 12px 20px;
+      }
+      nav ul {
+        gap: 15px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .faq-question, .faq-answer {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrapper">
+      <div class="logo">Dentify</div>
+      <nav>
+        <ul id="tabs">
+          <li class="active" data-tab="home">Accueil</li>
+          <li data-tab="products">Produits</li>
+          <li data-tab="network">Réseau</li>
+          <li data-tab="about">À propos</li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" aria-label="Changer thème">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Accueil -->
+    <section id="home" class="tab-content active">
+      <div class="hero">
+        <h1>Bienvenue chez Dentify</h1>
+        <p>Votre plateforme de référence pour les prothèses dentaires, matériel, conseils, et communauté.</p>
+      </div>
+    </section>
+
+    <!-- Produits -->
+    <section id="products" class="tab-content">
+      <h2>Nos Produits</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1588776814546-f7df16de3d17?auto=format&fit=crop&w=600&q=80" alt="Outils de précision" />
+          <div class="product-info">
+            <h3>Outils de Précision</h3>
+            <p>Des instruments de haute qualité adaptés aux prothèses dentaires.</p>
+            <button class="btn-buy">Acheter</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1608543031302-b29f85f3e0f4?auto=format&fit=crop&w=600&q=80" alt="Matériaux résistants" />
+          <div class="product-info">
+            <h3>Matériaux Résistants</h3>
+            <p>Des matériaux innovants et durables pour vos prothèses.</p>
+            <button class="btn-buy">Acheter</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1574169208507-84376174889e?auto=format&fit=crop&w=600&q=80" alt="Accessoires" />
+          <div class="product-info">
+            <h3>Accessoires</h3>
+            <p>Complétez votre atelier avec des accessoires spécialisés.</p>
+            <button class="btn-buy">Acheter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="special-products" class="tab-content">
+  <h2>Outils & Couteaux à cire</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="https://via.placeholder.com/300x180?text=Couteau+%C3%A0+cire" alt="Couteau à cire">
+      <div class="product-info">
+        <h3>Couteau à cire</h3>
+        <p>Outil de précision pour travaux de cire dentaire.</p>
+        <button class="btn-buy">Acheter</button>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <img src="https://via.placeholder.com/300x180?text=Zhale+Tool" alt="Zhale">
+      <div class="product-info">
+        <h3>Outil Zhale</h3>
+        <p>Instrument utilisé en laboratoire pour la modélisation.</p>
+        <button class="btn-buy">Acheter</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://via.placeholder.com/300x180?text=Electrique" alt="Couteau à cire électrique">
+      <div class="product-info">
+        <h3>Couteau à cire électrique</h3>
+        <p>Permet un travail précis avec contrôle de température.</p>
+        <button class="btn-buy">Acheter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Réseau social -->
+    <section id="network" class="tab-content">
+      <h2>Communauté Dentify</h2>
+      <div class="feed" id="feed">
+        <!-- Posts seront ajoutés ici dynamiquement -->
+      </div>
+      <form id="post-form" class="post-form" aria-label="Formulaire de publication">
+        <textarea id="post-text" placeholder="Partagez votre expérience, une photo, une question..." required></textarea>
+        <input type="file" id="post-image" accept="image/*" aria-label="Ajouter une photo (optionnel)" />
+        <button type="submit">Publier</button>
+      </form>
+    </section>
+
+    <!-- À propos / timeline / FAQ -->
+    <section id="about" class="tab-content">
+      <h2>À propos de Dentify</h2>
+      <div class="about-section">
+        <div class="grid">
+          <div>
+            <h3>Notre mission</h3>
+            <p>Fournir aux professionnels et passionnés des solutions fiables pour les prothèses dentaires, tout en créant une communauté d’échange.</p>
+          </div>
+          <div>
+            <h3>Notre vision</h3>
+            <p>Devenir la plateforme de référence francophone pour tout ce qui touche aux prothèses dentaires.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>2023 – Lancement</h4>
+            <p>Création de Dentify, mise en ligne de la version minimaliste.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2024 – Ajout de la communauté</h4>
+            <p>Implémentation du réseau social simplifié (posts, likes, commentaires).</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2025 – Expansion</h4>
+            <p>Ajout des produits, section FAQ, amélioration du design.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3>FAQ</h3>
+          <div class="faq-item">
+            <div class="faq-question">Qu’est-ce qu’une prothèse dentaire ?</div>
+            <div class="faq-answer">
+              <p>Une prothèse dentaire est un dispositif médical permettant de remplacer des dents manquantes ou endommagées.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Quelle est la différence entre une prothèse fixe et amovible ?</div>
+            <div class="faq-answer">
+              <p>La prothèse fixe est attachée de manière permanente (ex : pont, implant), tandis qu’une prothèse amovible peut être retirée par le patient.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Quels matériaux sont utilisés ?</div>
+            <div class="faq-answer">
+              <p>Les matériaux courants incluent la résine, la céramique, le métal (titane, alliages) selon l’usage et le budget.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="back-to-top" aria-label="Retour en haut">↑</button>
+
+  <footer>
+    &copy; 2025 Dentify. Tous droits réservés.
+  </footer>
+
+  <script>
+    // — Gestion des onglets
+    const tabs = document.querySelectorAll('#tabs li');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-tab');
+        tabContents.forEach(sec => {
+          sec.id === target ? sec.classList.add('active') : sec.classList.remove('active');
+        });
+      });
+    });
+
+    // — Thème clair / sombre
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // — Gestion des posts, likes, commentaires
+    const postForm = document.getElementById('post-form');
+    const feed = document.getElementById('feed');
+
+    postForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('post-text').value.trim();
+      const fileInput = document.getElementById('post-image');
+      if (!text) {
+        alert('Écris un message avant de publier.');
+        return;
+      }
+      const postDiv = document.createElement('div');
+      postDiv.classList.add('post');
+
+      const p = document.createElement('p');
+      p.textContent = text;
+      postDiv.appendChild(p);
+
+      if (fileInput.files && fileInput.files[0]) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(fileInput.files[0]);
+        img.onload = () => URL.revokeObjectURL(img.src);
+        postDiv.appendChild(img);
+      }
+
+      const actions = document.createElement('div');
+      actions.classList.add('post-actions');
+      const likeBtn = document.createElement('span');
+      likeBtn.textContent = "👍 J'aime";
+      const commentBtn = document.createElement('span');
+      commentBtn.textContent = "💬 Commenter";
+      actions.appendChild(likeBtn);
+      actions.appendChild(commentBtn);
+      postDiv.appendChild(actions);
+
+      feed.prepend(postDiv);
+      postForm.reset();
+    });
+
+    // — Délégation d’événements pour likes & commentaires
+    feed.addEventListener('click', (e) => {
+      const target = e.target;
+
+      // Like
+      if (target.textContent.startsWith("👍 J'aime")) {
+        const regex = /👍 J'aime(?: \((\d+)\))?/;
+        const match = target.textContent.match(regex);
+        let count = match && match[1] ? parseInt(match[1]) : 0;
+        count++;
+        target.textContent = `👍 J'aime (${count})`;
+        return;
+      }
+
+      // Commenter
+      if (target.textContent === "💬 Commenter") {
+        const post = target.closest('.post');
+        if (post.querySelector('.comment-form')) return;
+
+        const form = document.createElement('form');
+        form.classList.add('comment-form');
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Écrire un commentaire...';
+        input.required = true;
+        form.appendChild(input);
+
+        form.addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+
+          const commentP = document.createElement('p');
+          commentP.textContent = text;
+          if (document.body.classList.contains('dark')) {
+            commentP.style.background = '#26334c';
+            commentP.style.color = '#ddd';
+          }
+          const container = post.querySelector('.comments') || (() => {
+            const cont = document.createElement('div');
+            cont.classList.add('comments');
+            post.appendChild(cont);
+            return cont;
+          })();
+          container.appendChild(commentP);
+          input.value = '';
+        });
+
+        post.appendChild(form);
+        input.focus();
+      }
+    });
+
+    // — FAQ : ouvrir / fermer
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const ans = q.nextElementSibling;
+        ans.classList.toggle('open');
+      });
+    });
+
+    // — Back to top
+    const btnTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      btnTop.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
+    btnTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // — Boutons Acheter
+    document.querySelectorAll('.btn-buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.closest('.product-info').querySelector('h3').textContent;
+        alert(`Merci pour votre commande : ${name}`);
+      });
+    });
+  </script>
+</body>
+</html>
+<label for="post-text" class="sr-only">Votre message</label>
+<textarea id="post-text" placeholder="Partagez votre expérience..." required></textarea>
+
+<label for="post-image" class="sr-only">Ajouter une photo</label>
+<input type="file" id="post-image" accept="image/*" />
